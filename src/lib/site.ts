@@ -24,9 +24,16 @@ export const COMPANY = {
 
 export const NAV: NavChild[] = [
   { label: "Startseite", to: "/" },
-  { label: "Salzwasser-Pools", to: "/poolabdeckungen" },
+  {
+    label: "Salzwasser-Pools",
+    to: "/poolabdeckungen",
+    children: [
+      { label: "Technik", to: "/technik" },
+      { label: "Abdeckungen", to: "/daecher" },
+      { label: "Referenzen", to: "/referenzen" },
+    ],
+  },
   { label: "Aufbau", to: "/aufbau-unserer-pools" },
-  { label: "Referenzen", to: "/referenzen" },
   { label: "Pool-Konfigurator", to: "/pool-konfigurator" },
   { label: "Kontakt", to: "/kontakt" },
 ];

@@ -33,7 +33,7 @@ export function Footer() {
           <div className="lg:col-span-3 text-sm">
             <span className="font-semibold mb-3 inline-block">Navigation</span>
             <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-              {NAV.map((item) => (
+              {NAV.flatMap((i) => [i, ...(i.children ?? [])]).map((item) => (
                 <li key={item.to}>
                   <Link to={item.to} className="text-primary-foreground/70 hover:text-[#8FD8F5]">{item.label}</Link>
                 </li>

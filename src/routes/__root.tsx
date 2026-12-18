@@ -81,7 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "pim POOL – Salzwasser-Pools aus Oberbayern" },
       { name: "description", content: "Pim Pool GmbH aus Hohenpolding plant und baut individuelle Salzwasser-Pools ganz nach Ihren Wünschen. 35 Jahre Erfahrung im Großraum München und Erding." },
       { property: "og:title", content: "pim POOL – Salzwasser-Pools, die begeistern" },
-      { property: "og:description", content: "Individuelle Salzwasser-Pools aus Hohenpolding. Persönliche Beratung, 3D-Planung und Umsetzung aus einer Hand in Oberbayern." },
+      { property: "og:description", content: "Individuelle Salzwasser-Pools vom Poolbauer aus Hohenpolding. Persönliche Beratung, 3D-Planung und Umsetzung aus einer Hand in Oberbayern." },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "pim POOL" },
       { name: "twitter:card", content: "summary_large_image" },

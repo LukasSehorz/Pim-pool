@@ -98,7 +98,7 @@ function UnserePoolsPage() {
             Pool ist nicht gleich Pool
           </h1>
           <p data-hero-item className="mt-5 text-lg text-white/85 max-w-2xl mx-auto" style={{ textShadow: "0 1px 6px rgba(0,0,0,0.7)" }}>
-            Jeder Salzwasser-Pool wird individuell nach Ihren Wünschen geplant und gebaut. Hochwertige Becken aus Oberbayern, mit 35 Jahren Erfahrung.
+            Jeder Salzwasser-Pool wird individuell nach Ihren Wünschen geplant und gebaut. Hochwertige Becken, direkt bei Ihnen vor Ort gebaut, mit 35 Jahren Erfahrung.
           </p>
           <Link
             to="/kontakt"
@@ -117,7 +117,7 @@ function UnserePoolsPage() {
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <div data-reveal="left">
             <p className="mb-3 text-xs font-semibold uppercase tracking-widest" style={{ color: KLM }}>
-              Maßarbeit aus Hohenpolding
+              Maßarbeit bei Ihnen vor Ort
             </p>
             <h2 className="text-3xl md:text-4xl font-bold leading-tight" style={{ fontFamily: DISPLAY }}>
               Wir realisieren genau Ihre Vorstellung
@@ -234,7 +234,7 @@ function UnserePoolsPage() {
                 <span className="grid size-7 shrink-0 place-items-center rounded-full ring-1 ring-inset ring-[#00A1DE]/40" style={{ backgroundColor: `${KLM}26` }}>
                   <Droplets className="size-3.5" style={{ color: KLM }} />
                 </span>
-                <span className="text-sm text-white/80">Sanft zur Haut, schonend für Material und Technik.</span>
+                <span className="text-sm text-white/80">Sanft zur Haut und vollautomatisiert.</span>
               </div>
             </div>
 
@@ -252,11 +252,11 @@ function UnserePoolsPage() {
                       className="bg-gradient-to-br from-[#8FD8F5] via-[#00A1DE] to-[#0077B6] bg-clip-text text-4xl font-semibold tabular-nums text-transparent"
                       style={{ fontFamily: DISPLAY }}
                     >
-                      1,5 kg
+                      3 kg
                     </span>
                   </div>
                   <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
-                    <div className="h-full rounded-full" style={{ width: saltIn ? "12%" : "0%", background: "linear-gradient(90deg, #00A1DE, #8FD8F5)", boxShadow: "0 0 16px rgba(0,161,222,0.5)", transition: `width 1.4s ${barEase}` }} />
+                    <div className="h-full rounded-full" style={{ width: saltIn ? "9%" : "0%", background: "linear-gradient(90deg, #00A1DE, #8FD8F5)", boxShadow: "0 0 16px rgba(0,161,222,0.5)", transition: `width 1.4s ${barEase}` }} />
                   </div>
                 </div>
 
@@ -273,7 +273,7 @@ function UnserePoolsPage() {
 
               {/* Kicker-Stat */}
               <div className="mt-7 flex items-baseline gap-2.5 border-t border-white/10 pt-5">
-                <span className="text-3xl font-semibold tabular-nums" style={{ fontFamily: DISPLAY, color: KLM }}>20×</span>
+                <span className="text-3xl font-semibold tabular-nums" style={{ fontFamily: DISPLAY, color: KLM }}>11×</span>
                 <span className="text-sm leading-snug text-white/65">weniger Salz als im Meerwasser</span>
               </div>
             </div>

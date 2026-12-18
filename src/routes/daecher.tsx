@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PageHero } from "@/components/PageHero";
 import { CTASection } from "@/components/CTASection";
+import { RefGallery } from "@/components/RefGallery";
 
 const KLM = "#00A1DE";
 const NAVY = "#0A3A5F";
@@ -78,10 +79,10 @@ function DaecherPage() {
   return (
     <div ref={rootRef}>
       <PageHero
-        eyebrow="Überdachungen"
+        eyebrow="Abdeckungen"
         title="Schützen Sie Ihr Wasser, verlängern Sie die Saison"
         subtitle="Ob verschiebbare Terrasse, elegante Glasüberdachung oder praktische Rollabdeckung. Wir finden die Lösung, die zu Ihrem Pool und Ihrem Garten passt."
-        crumbs={[{ label: "Überdachungen" }]}
+        crumbs={[{ label: "Salzwasser-Pools", to: "/poolabdeckungen" }, { label: "Abdeckungen" }]}
         image="/images/pim/pool_3.jpg"
         ctaLabel="Jetzt beraten lassen"
         ctaTo="/kontakt"
@@ -174,6 +175,15 @@ function DaecherPage() {
             ))}
           </div>
         </div>
+      </section>
+
+      <section id="projekte" className="container-page scroll-mt-24 py-16 md:py-24">
+        <div className="mx-auto mb-10 max-w-2xl text-center">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-widest" style={{ color: KLM }}>Aus unseren Projekten</p>
+          <h2 className="text-3xl font-bold md:text-4xl" style={{ fontFamily: PLAYFAIR }}>Abdeckungen und Überdachungen in echt</h2>
+          <p className="mt-4 text-muted-foreground">Schiebeüberdachungen, Rollladenabdeckungen und Hubboden, so wie wir sie bei unseren Kunden eingebaut haben.</p>
+        </div>
+        <RefGallery cat="abdeckungen" headings={false} />
       </section>
 
       <CTASection

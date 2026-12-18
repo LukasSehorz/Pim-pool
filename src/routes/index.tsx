@@ -104,7 +104,7 @@ function HomePage() {
               <span className="bg-gradient-to-r from-[#8FD8F5] via-[#4FC3EC] to-[#00A1DE] bg-clip-text italic text-transparent">begeistern.</span>
             </h1>
             <p data-hero-item className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">
-              Individuell geplant und gebaut in Hohenpolding. Sanft zur Haut, einfach in der Pflege und mit
+              Individuell geplant und direkt bei Ihnen im Garten gebaut. Sanft zur Haut, einfach in der Pflege und mit
               35 Jahren Erfahrung umgesetzt, von der ersten Idee bis zum ersten Bad.
             </p>
             <div data-hero-item className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -375,7 +375,7 @@ function HomePage() {
             Über uns
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed mb-10">
-            Seit 35 Jahren baut unser Geschäftsführer Pim van der Poel Wasseranlagen für seine Kunden, angefangen in Holland. Diese Erfahrung fließt heute in jeden Pool ein, der in Hohenpolding entsteht. Für die Umsetzung sind viele Bauabschnitte nötig, von den Erdarbeiten über den Wasseranschluss bis zur Gartengestaltung. Wir koordinieren alle Firmen, damit Sie immer einen festen Ansprechpartner haben.
+            Seit 35 Jahren baut unser Geschäftsführer Pim van der Poel Wasseranlagen für unsere Kunden, angefangen in Holland. Diese Erfahrung steckt heute in jedem Pool, den wir für unsere Kunden in Oberbayern bauen. Für die Umsetzung sind viele Bauabschnitte nötig, von den Erdarbeiten über den Wasseranschluss bis zur Gartengestaltung. Wir koordinieren alle Firmen, damit Sie immer einen festen Ansprechpartner haben.
           </p>
 
           {/* Callout mit linkem Balken */}

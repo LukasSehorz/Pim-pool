@@ -21,7 +21,7 @@ const GROESSE = ["Bis ca. 6 × 3 m", "Bis ca. 8 × 4 m", "Größer als 8 × 4 m"
 const ZEITRAUM = ["In den nächsten 6 Monaten", "In 6 bis 12 Monaten", "In mehr als 12 Monaten", "Noch offen"];
 const BUDGET = ["Unter 40.000 €", "40.000 – 60.000 €", "60.000 – 90.000 €", "Über 90.000 €", "Noch offen"];
 const GRUNDSTUECK = ["Ja, eigenes Grundstück", "Neubau in Planung", "Nein / gemietet"];
-const QUELLE = ["Google", "Instagram", "Facebook", "Empfehlung", "Unser Firmenfahrzeug gesehen", "Sonstiges"];
+const QUELLE = ["Google", "Instagram", "Facebook", "Empfehlung", "Unsere Firmenfahrzeuge gesehen", "Sonstiges"];
 
 type Answers = Record<string, string>;
 

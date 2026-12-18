@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TechnikRouteImport } from './routes/technik'
 import { Route as ReferenzenRouteImport } from './routes/referenzen'
 import { Route as PoolabdeckungenRouteImport } from './routes/poolabdeckungen'
 import { Route as PoolKonfiguratorRouteImport } from './routes/pool-konfigurator'
@@ -20,6 +21,11 @@ import { Route as AufbauUnsererPoolsRouteImport } from './routes/aufbau-unserer-
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PoolabdeckungenIndexRouteImport } from './routes/poolabdeckungen.index'
 
+const TechnikRoute = TechnikRouteImport.update({
+  id: '/technik',
+  path: '/technik',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReferenzenRoute = ReferenzenRouteImport.update({
   id: '/referenzen',
   path: '/referenzen',
@@ -81,6 +87,7 @@ export interface FileRoutesByFullPath {
   '/pool-konfigurator': typeof PoolKonfiguratorRoute
   '/poolabdeckungen': typeof PoolabdeckungenRouteWithChildren
   '/referenzen': typeof ReferenzenRoute
+  '/technik': typeof TechnikRoute
   '/poolabdeckungen/': typeof PoolabdeckungenIndexRoute
 }
 export interface FileRoutesByTo {
@@ -92,6 +99,7 @@ export interface FileRoutesByTo {
   '/kontakt': typeof KontaktRoute
   '/pool-konfigurator': typeof PoolKonfiguratorRoute
   '/referenzen': typeof ReferenzenRoute
+  '/technik': typeof TechnikRoute
   '/poolabdeckungen': typeof PoolabdeckungenIndexRoute
 }
 export interface FileRoutesById {
@@ -105,6 +113,7 @@ export interface FileRoutesById {
   '/pool-konfigurator': typeof PoolKonfiguratorRoute
   '/poolabdeckungen': typeof PoolabdeckungenRouteWithChildren
   '/referenzen': typeof ReferenzenRoute
+  '/technik': typeof TechnikRoute
   '/poolabdeckungen/': typeof PoolabdeckungenIndexRoute
 }
 export interface FileRouteTypes {
@@ -119,6 +128,7 @@ export interface FileRouteTypes {
     | '/pool-konfigurator'
     | '/poolabdeckungen'
     | '/referenzen'
+    | '/technik'
     | '/poolabdeckungen/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -130,6 +140,7 @@ export interface FileRouteTypes {
     | '/kontakt'
     | '/pool-konfigurator'
     | '/referenzen'
+    | '/technik'
     | '/poolabdeckungen'
   id:
     | '__root__'
@@ -142,6 +153,7 @@ export interface FileRouteTypes {
     | '/pool-konfigurator'
     | '/poolabdeckungen'
     | '/referenzen'
+    | '/technik'
     | '/poolabdeckungen/'
   fileRoutesById: FileRoutesById
 }
@@ -155,10 +167,18 @@ export interface RootRouteChildren {
   PoolKonfiguratorRoute: typeof PoolKonfiguratorRoute
   PoolabdeckungenRoute: typeof PoolabdeckungenRouteWithChildren
   ReferenzenRoute: typeof ReferenzenRoute
+  TechnikRoute: typeof TechnikRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/technik': {
+      id: '/technik'
+      path: '/technik'
+      fullPath: '/technik'
+      preLoaderRoute: typeof TechnikRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/referenzen': {
       id: '/referenzen'
       path: '/referenzen'
@@ -254,6 +274,7 @@ const rootRouteChildren: RootRouteChildren = {
   PoolKonfiguratorRoute: PoolKonfiguratorRoute,
   PoolabdeckungenRoute: PoolabdeckungenRouteWithChildren,
   ReferenzenRoute: ReferenzenRoute,
+  TechnikRoute: TechnikRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
