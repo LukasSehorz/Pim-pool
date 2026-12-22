@@ -20,6 +20,7 @@ import { Route as DaecherRouteImport } from './routes/daecher'
 import { Route as AufbauUnsererPoolsRouteImport } from './routes/aufbau-unserer-pools'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PoolabdeckungenIndexRouteImport } from './routes/poolabdeckungen.index'
+import { Route as ApiAnfrageRouteImport } from './routes/api.anfrage'
 
 const TechnikRoute = TechnikRouteImport.update({
   id: '/technik',
@@ -76,6 +77,11 @@ const PoolabdeckungenIndexRoute = PoolabdeckungenIndexRouteImport.update({
   path: '/',
   getParentRoute: () => PoolabdeckungenRoute,
 } as any)
+const ApiAnfrageRoute = ApiAnfrageRouteImport.update({
+  id: '/api/anfrage',
+  path: '/api/anfrage',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -88,6 +94,7 @@ export interface FileRoutesByFullPath {
   '/poolabdeckungen': typeof PoolabdeckungenRouteWithChildren
   '/referenzen': typeof ReferenzenRoute
   '/technik': typeof TechnikRoute
+  '/api/anfrage': typeof ApiAnfrageRoute
   '/poolabdeckungen/': typeof PoolabdeckungenIndexRoute
 }
 export interface FileRoutesByTo {
@@ -100,6 +107,7 @@ export interface FileRoutesByTo {
   '/pool-konfigurator': typeof PoolKonfiguratorRoute
   '/referenzen': typeof ReferenzenRoute
   '/technik': typeof TechnikRoute
+  '/api/anfrage': typeof ApiAnfrageRoute
   '/poolabdeckungen': typeof PoolabdeckungenIndexRoute
 }
 export interface FileRoutesById {
@@ -114,6 +122,7 @@ export interface FileRoutesById {
   '/poolabdeckungen': typeof PoolabdeckungenRouteWithChildren
   '/referenzen': typeof ReferenzenRoute
   '/technik': typeof TechnikRoute
+  '/api/anfrage': typeof ApiAnfrageRoute
   '/poolabdeckungen/': typeof PoolabdeckungenIndexRoute
 }
 export interface FileRouteTypes {
@@ -129,6 +138,7 @@ export interface FileRouteTypes {
     | '/poolabdeckungen'
     | '/referenzen'
     | '/technik'
+    | '/api/anfrage'
     | '/poolabdeckungen/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -141,6 +151,7 @@ export interface FileRouteTypes {
     | '/pool-konfigurator'
     | '/referenzen'
     | '/technik'
+    | '/api/anfrage'
     | '/poolabdeckungen'
   id:
     | '__root__'
@@ -154,6 +165,7 @@ export interface FileRouteTypes {
     | '/poolabdeckungen'
     | '/referenzen'
     | '/technik'
+    | '/api/anfrage'
     | '/poolabdeckungen/'
   fileRoutesById: FileRoutesById
 }
@@ -168,6 +180,7 @@ export interface RootRouteChildren {
   PoolabdeckungenRoute: typeof PoolabdeckungenRouteWithChildren
   ReferenzenRoute: typeof ReferenzenRoute
   TechnikRoute: typeof TechnikRoute
+  ApiAnfrageRoute: typeof ApiAnfrageRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -249,6 +262,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PoolabdeckungenIndexRouteImport
       parentRoute: typeof PoolabdeckungenRoute
     }
+    '/api/anfrage': {
+      id: '/api/anfrage'
+      path: '/api/anfrage'
+      fullPath: '/api/anfrage'
+      preLoaderRoute: typeof ApiAnfrageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -275,6 +295,7 @@ const rootRouteChildren: RootRouteChildren = {
   PoolabdeckungenRoute: PoolabdeckungenRouteWithChildren,
   ReferenzenRoute: ReferenzenRoute,
   TechnikRoute: TechnikRoute,
+  ApiAnfrageRoute: ApiAnfrageRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

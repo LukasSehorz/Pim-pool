@@ -31,24 +31,9 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-// PLATZHALTER – bitte durch echte pim POOL Kundenbewertungen ersetzen.
-const REVIEWS = [
-  {
-    text: "Von der ersten Idee bis zum fertigen Becken hatten wir immer einen festen Ansprechpartner. Unser Pool ist genau so geworden, wie wir sie uns erträumt haben.",
-    name: "",
-    source: "",
-  },
-  {
-    text: "Die Begeisterung für Wasser spürt man in jedem Detail. Beratung, 3D-Planung und Umsetzung waren rundum stimmig und ehrlich.",
-    name: "",
-    source: "",
-  },
-  {
-    text: "Das Salzwasser ist so angenehm auf der Haut, und die Pflege ist viel einfacher als gedacht. Wir genießen jeden Tag die Erholung im eigenen Garten.",
-    name: "",
-    source: "",
-  },
-];
+// Echte Kundenbewertungen von pim POOL hier eintragen.
+// Solange die Liste leer ist, wird der Abschnitt „Rezensionen“ nicht angezeigt.
+const REVIEWS: { text: string; name: string; source: string }[] = [];
 
 const LEISTUNGEN = [
   { icon: Sparkles, title: "Salzwasser-Pools", text: "Unsere Spezialität. Salzwasser ist angenehm zur Haut, schont die Augen und ist besonders pflegeleicht.", to: "/poolabdeckungen" },
@@ -298,6 +283,7 @@ function HomePage() {
       </section>
 
       {/* REZENSIONEN */}
+      {REVIEWS.length > 0 && (
       <section className="relative overflow-hidden bg-white py-24 px-8">
         {/* Wassertropfen-Textur */}
         <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
@@ -358,6 +344,7 @@ function HomePage() {
           </Link>
         </div>
       </section>
+      )}
 
       {/* ÜBER UNS – Bild links / Text rechts */}
       <section id="ueber-uns" className="grid lg:grid-cols-2 overflow-hidden scroll-mt-20">

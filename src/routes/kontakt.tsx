@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Phone, Mail, MapPin, Clock, Check, ArrowRight, ArrowLeft } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { useReveal } from "@/lib/useReveal";
 import { COMPANY } from "@/lib/site";
+import { BUDGET, GROESSE, GRUNDSTUECK, NACHRICHT_MAX, PROJEKT, QUELLE, ZEITRAUM, anfrageSchema } from "@/lib/anfrage";
 
 export const Route = createFileRoute("/kontakt")({
   head: () => ({
@@ -15,25 +16,25 @@ export const Route = createFileRoute("/kontakt")({
   component: KontaktPage,
 });
 
-// Vorqualifizierung: Auswahlmöglichkeiten
-const PROJEKT = ["Neuer Pool", "Bestehenden Pool sanieren", "Noch unsicher"];
-const GROESSE = ["Bis ca. 6 × 3 m", "Bis ca. 8 × 4 m", "Größer als 8 × 4 m", "Noch offen"];
-const ZEITRAUM = ["In den nächsten 6 Monaten", "In 6 bis 12 Monaten", "In mehr als 12 Monaten", "Noch offen"];
-const BUDGET = ["Unter 40.000 €", "40.000 – 60.000 €", "60.000 – 90.000 €", "Über 90.000 €", "Noch offen"];
-const GRUNDSTUECK = ["Ja, eigenes Grundstück", "Neubau in Planung", "Nein / gemietet"];
-const QUELLE = ["Google", "Instagram", "Facebook", "Empfehlung", "Unsere Firmenfahrzeuge gesehen", "Sonstiges"];
-
 type Answers = Record<string, string>;
 
 const STEPS = ["Ihr Projekt", "Standort & Rahmen", "Ihre Kontaktdaten"] as const;
 
 function KontaktPage() {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const startRef = useRef(0);
+  const honeypotRef = useRef<HTMLInputElement>(null);
   const [step, setStep] = useState(0);
   const [a, setA] = useState<Answers>({});
   const [error, setError] = useState<string | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   useReveal(rootRef);
+
+  useEffect(() => {
+    startRef.current = Date.now();
+  }, []);
 
   const set = (k: string, v: string) => {
     setA((prev) => ({ ...prev, [k]: v }));
@@ -59,8 +60,9 @@ function KontaktPage() {
     setStep((s) => s + 1);
   };
 
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (sending) return;
     if (step < STEPS.length - 1) {
       next();
       return;
@@ -72,12 +74,32 @@ function KontaktPage() {
         : "Bitte füllen Sie alle Pflichtfelder (*) aus.");
       return;
     }
-    if (!/^\S+@\S+\.\S+$/.test(a.email ?? "")) {
+    if (!anfrageSchema.shape.email.safeParse(a.email).success) {
       setError("Bitte geben Sie eine gültige E-Mail-Adresse ein.");
       return;
     }
-    // TODO: Anfrage an E-Mail/CRM übermitteln (aktuell noch kein Versand angebunden)
-    setSent(true);
+    setSending(true);
+    setFailed(false);
+    try {
+      // Nicht beantwortete freiwillige Fragen weglassen
+      const answers = Object.fromEntries(Object.entries(a).filter(([, v]) => v.trim()));
+      const res = await fetch("/api/anfrage", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...answers,
+          website: honeypotRef.current?.value ?? "",
+          dauer: Date.now() - startRef.current,
+        }),
+      });
+      const result = (await res.json()) as { ok?: boolean };
+      if (!res.ok || !result.ok) throw new Error();
+      setSent(true);
+    } catch {
+      setFailed(true);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -100,7 +122,7 @@ function KontaktPage() {
           </p>
 
           {sent ? (
-            <div className="mt-6 rounded-2xl bg-primary/10 border border-primary/30 p-6 text-foreground">
+            <div role="status" className="mt-6 rounded-2xl bg-primary/10 border border-primary/30 p-6 text-foreground">
               <div className="flex items-center gap-2 font-semibold text-primary"><Check className="size-5" /> Vielen Dank, {a.name}!</div>
               <p className="mt-2 text-sm">Wir haben Ihre Anfrage erhalten und melden uns schnellstmöglich bei Ihnen.</p>
             </div>
@@ -133,7 +155,7 @@ function KontaktPage() {
                       <p className="text-sm font-medium">Wo soll der Pool gebaut werden? *</p>
                       <div className="mt-2 grid grid-cols-[8rem_1fr] gap-3">
                         <Input label="PLZ" name="plz" value={a.plz} onChange={set} inputMode="numeric" maxLength={5} autoComplete="postal-code" />
-                        <Input label="Ort" name="ort" value={a.ort} onChange={set} autoComplete="address-level2" />
+                        <Input label="Ort" name="ort" value={a.ort} onChange={set} maxLength={100} autoComplete="address-level2" />
                       </div>
                     </div>
                     <Choice label="Ist das Grundstück in Ihrem Eigentum?" name="grundstueck" options={GRUNDSTUECK} value={a.grundstueck} onChange={set} required />
@@ -144,16 +166,17 @@ function KontaktPage() {
                 {step === 2 && (
                   <>
                     <div className="grid gap-4 sm:grid-cols-2">
-                      <Input label="Name" name="name" value={a.name} onChange={set} autoComplete="name" showLabel required />
-                      <Input label="Telefon" name="phone" type="tel" value={a.phone} onChange={set} autoComplete="tel" showLabel required />
+                      <Input label="Name" name="name" value={a.name} onChange={set} maxLength={120} autoComplete="name" showLabel required />
+                      <Input label="Telefon" name="phone" type="tel" value={a.phone} onChange={set} maxLength={50} autoComplete="tel" showLabel required />
                     </div>
-                    <Input label="E-Mail" name="email" type="email" value={a.email} onChange={set} autoComplete="email" showLabel required />
+                    <Input label="E-Mail" name="email" type="email" value={a.email} onChange={set} maxLength={200} autoComplete="email" showLabel required />
                     <Choice label="Wie sind Sie auf uns aufmerksam geworden?" name="quelle" options={QUELLE} value={a.quelle} onChange={set} />
                     <div>
                       <label htmlFor="nachricht" className="text-sm font-medium">Ihre Nachricht (optional)</label>
                       <textarea
                         id="nachricht"
                         rows={4}
+                        maxLength={NACHRICHT_MAX}
                         value={a.nachricht ?? ""}
                         onChange={(e) => set("nachricht", e.target.value)}
                         className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
@@ -168,11 +191,28 @@ function KontaktPage() {
 
                 {error && <p role="alert" className="text-sm font-medium text-destructive">{error}</p>}
 
+                {failed && (
+                  <div role="alert" className="rounded-2xl border border-destructive/40 bg-destructive/5 p-4 text-sm">
+                    <p className="font-semibold text-destructive">Ihre Anfrage konnte leider nicht gesendet werden.</p>
+                    <p className="mt-1">
+                      Bitte versuchen Sie es noch einmal oder melden Sie sich direkt bei uns:{" "}
+                      <a href={COMPANY.phoneHref} className="font-medium text-primary underline">{COMPANY.phone}</a> oder{" "}
+                      <a href={`mailto:${COMPANY.email}`} className="font-medium text-primary underline">{COMPANY.email}</a>.
+                    </p>
+                  </div>
+                )}
+
+                {/* Spamschutz: für Menschen unsichtbar */}
+                <div className="absolute -left-[9999px]" aria-hidden="true">
+                  <label>Bitte leer lassen<input ref={honeypotRef} type="text" name="website" tabIndex={-1} autoComplete="off" /></label>
+                </div>
+
                 <div className="flex items-center gap-3">
                   {step > 0 && (
                     <button
                       type="button"
-                      onClick={() => { setStep((s) => s - 1); setError(null); }}
+                      disabled={sending}
+                      onClick={() => { setStep((s) => s - 1); setError(null); setFailed(false); }}
                       className="inline-flex items-center gap-1.5 rounded-full border border-border px-5 py-3.5 text-sm font-semibold hover:bg-muted transition"
                     >
                       <ArrowLeft className="size-4" /> Zurück
@@ -180,9 +220,10 @@ function KontaktPage() {
                   )}
                   <button
                     type="submit"
-                    className="flex-1 inline-flex items-center justify-center gap-2 rounded-full gradient-water text-primary-foreground py-3.5 font-semibold shadow-card hover:opacity-95 transition"
+                    disabled={sending}
+                    className="flex-1 inline-flex items-center justify-center gap-2 rounded-full gradient-water text-primary-foreground py-3.5 font-semibold shadow-card hover:opacity-95 transition disabled:opacity-60"
                   >
-                    {step < STEPS.length - 1 ? <>Weiter <ArrowRight className="size-4" /></> : "Anfrage absenden"}
+                    {step < STEPS.length - 1 ? <>Weiter <ArrowRight className="size-4" /></> : sending ? "Wird gesendet …" : "Anfrage absenden"}
                   </button>
                 </div>
               </div>
@@ -227,7 +268,7 @@ function KontaktPage() {
 
 function Choice({
   label, name, options, value, onChange, required,
-}: { label: string; name: string; options: string[]; value?: string; onChange: (k: string, v: string) => void; required?: boolean }) {
+}: { label: string; name: string; options: readonly string[]; value?: string; onChange: (k: string, v: string) => void; required?: boolean }) {
   return (
     <fieldset>
       <legend className="text-sm font-medium">{label}{required && " *"}</legend>
