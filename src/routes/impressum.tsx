@@ -9,7 +9,7 @@ export const Route = createFileRoute("/impressum")({
       <PageHero title="Impressum" crumbs={[{ label: "Impressum" }]} />
       <section className="container-page py-16 max-w-3xl text-foreground/85 leading-relaxed space-y-6">
         <div>
-          <h2 className="text-xl font-bold">Angaben gemäß § 5 TMG</h2>
+          <h2 className="text-xl font-bold">Angaben gemäß § 5 DDG</h2>
           <p className="mt-2">{COMPANY.full}<br />{COMPANY.street}<br />{COMPANY.zip} {COMPANY.city}<br />Deutschland</p>
         </div>
         <div>
@@ -29,12 +29,8 @@ export const Route = createFileRoute("/impressum")({
           <p className="mt-2">Umsatzsteuer-Identifikationsnummer gemäß § 27 a UStG:<br />{COMPANY.vatId}</p>
         </div>
         <div>
-          <h2 className="text-xl font-bold">Aufsichtsbehörde</h2>
-          <p className="mt-2">Bayerisches Landesamt für Datenschutzaufsicht (BayLDA)<br />Postfach 1349, 91504 Ansbach<br /><a href="https://www.lda.bayern.de" className="text-primary hover:underline" target="_blank" rel="noreferrer">www.lda.bayern.de</a></p>
-        </div>
-        <div>
-          <h2 className="text-xl font-bold">EU-Streitschlichtung</h2>
-          <p className="mt-2">Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+          <h2 className="text-xl font-bold">Verbraucherstreitbeilegung</h2>
+          <p className="mt-2">Wir sind weder bereit noch verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen (§ 36 VSBG).</p>
         </div>
         <div>
           <h2 className="text-xl font-bold">Haftungshinweis</h2>

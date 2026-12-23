@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { ExternalLink, MousePointerClick, Palette, Sun, Waves } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
@@ -80,8 +80,9 @@ function KonfiguratorPage() {
                 <h2 className="mt-5 text-3xl font-bold md:text-4xl">3D-Pool-Konfigurator starten</h2>
                 <p className="mt-4 text-sm leading-relaxed text-white/75">
                   Der Konfigurator wird von einem externen Anbieter (CGT Alkor) bereitgestellt. Mit dem Klick auf
-                  „Konfigurator laden“ werden Inhalte von cgt-alkor.com geladen und dabei Daten wie Ihre IP-Adresse an
-                  den Anbieter übertragen.
+                  „Konfigurator laden“ stimmen Sie zu, dass Inhalte von cgt-alkor.com geladen und dabei Daten wie Ihre IP-Adresse
+                  an den Anbieter übertragen werden. Mehr in der{" "}
+                  <Link to="/datenschutz" className="underline hover:text-white">Datenschutzerklärung</Link>.
                 </p>
                 <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
                   <button

@@ -70,7 +70,7 @@ function KontaktPage() {
     const missing = required[step].filter((k) => !a[k]?.trim());
     if (missing.length) {
       setError(missing.includes("consent") && missing.length === 1
-        ? "Bitte stimmen Sie der Datenschutzerklärung zu."
+        ? "Bitte bestätigen Sie, dass Sie die Datenschutzerklärung zur Kenntnis genommen haben."
         : "Bitte füllen Sie alle Pflichtfelder (*) aus.");
       return;
     }
@@ -184,7 +184,7 @@ function KontaktPage() {
                     </div>
                     <label className="flex items-start gap-2 text-xs text-muted-foreground">
                       <input type="checkbox" checked={a.consent === "ja"} onChange={(e) => set("consent", e.target.checked ? "ja" : "")} className="mt-0.5" />
-                      <span>Ich habe die <Link to="/datenschutz" className="text-primary hover:underline">Datenschutzerklärung</Link> gelesen und stimme der Verarbeitung meiner Angaben zur Kontaktaufnahme zu.</span>
+                      <span>Ich habe die <Link to="/datenschutz" className="text-primary hover:underline">Datenschutzerklärung</Link> zur Kenntnis genommen. Meine Angaben werden zur Bearbeitung meiner Anfrage verwendet. *</span>
                     </label>
                   </>
                 )}
@@ -253,15 +253,43 @@ function KontaktPage() {
           </div>
 
           <div data-reveal-item className="rounded-3xl overflow-hidden border border-border aspect-[4/3]">
-            <iframe
-              title="Karte"
-              className="size-full"
-              loading="lazy"
-              src={`https://www.openstreetmap.org/export/embed.html?bbox=12.03%2C48.28%2C12.11%2C48.32&layer=mapnik&marker=48.3017%2C12.0683`}
-            />
+            <Karte />
           </div>
         </aside>
       </section>
+    </div>
+  );
+}
+
+/** Karte wird erst nach Klick geladen, vorher gehen keine Daten an OpenStreetMap. */
+function Karte() {
+  const [geladen, setGeladen] = useState(false);
+
+  if (geladen) {
+    return (
+      <iframe
+        title="Karte"
+        className="size-full"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=12.109%2C48.389%2C12.169%2C48.418&layer=mapnik&marker=48.403562%2C12.139023"
+      />
+    );
+  }
+
+  return (
+    <div className="flex size-full flex-col items-center justify-center gap-3 bg-[#E6F6FD] p-5 text-center">
+      <MapPin className="size-8 text-[#0077B6]" aria-hidden="true" />
+      <p className="text-sm font-semibold">{COMPANY.street}, {COMPANY.zip} {COMPANY.city}</p>
+      <button
+        type="button"
+        onClick={() => setGeladen(true)}
+        className="rounded-full bg-[#0077B6] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0A3A5F]"
+      >
+        Karte laden
+      </button>
+      <p className="max-w-xs text-xs text-muted-foreground">
+        Mit dem Klick stimmen Sie zu, dass Daten wie Ihre IP-Adresse an OpenStreetMap übertragen werden. Mehr in der{" "}
+        <Link to="/datenschutz" className="text-primary underline">Datenschutzerklärung</Link>.
+      </p>
     </div>
   );
 }
