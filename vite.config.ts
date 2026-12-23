@@ -16,5 +16,14 @@ export default defineConfig({
   // the nitro deploy plugin outside a Lovable sandbox, which leaves Netlify with
   // a static-only build and no SSR handler (→ "Page not found" on every route).
   // Pinning the preset builds Netlify functions + the publish dir for SSR.
-  nitro: { preset: "netlify" },
+  nitro: {
+    preset: "netlify",
+    // Adressen der alten WordPress-Seite dauerhaft auf passende neue Seiten leiten.
+    routeRules: {
+      "/pool": { redirect: { to: "/poolabdeckungen", status: 301 } },
+      "/schwimmteich": { redirect: { to: "/poolabdeckungen", status: 301 } },
+      "/wartung": { redirect: { to: "/kontakt", status: 301 } },
+      "/cookie-richtlinie-eu": { redirect: { to: "/datenschutz", status: 301 } },
+    },
+  },
 });
